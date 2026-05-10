@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raízes do Nordeste | Unidades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .units-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .page-title {
+      text-align: center;
+      color: #2c4c44;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .unit-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .unit-card:hover {
+      transform: translateY(-5px);
+    }
+    .unit-card h3 {
+      color: #2c4c44;
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+    .unit-address {
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+    .btn-select {
+      background: #2c4c44;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-select:hover {
+      background: #1e3a35;
+    }
+  </style>
+</head>
+<body>
+  <header data-app-header></header>
+
+  <main>
+    <div class="units-container">
+      <h1 class="page-title">📍 Nossas Unidades</h1>
+      <div class="units-grid" id="units-list">
+        <!-- Unidades carregadas via JS -->
+      </div>
+    </div>
+  </main>
+
+  <footer data-app-footer></footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Dados das unidades
+    const units = [
+      { id: 'centro', name: 'Unidade Centro', address: 'Rua das Flores, 123 - Centro', hours: 'Seg-Sáb: 11h às 22h' },
+      { id: 'aldeota', name: 'Unidade Aldeota', address: 'Av. Dom Luís, 456 - Aldeota', hours: 'Seg-Dom: 11h às 23h' },
+      { id: 'meireles', name: 'Unidade Meireles', address: 'Rua Norvinda Pires, 789 - Meireles', hours: 'Ter-Dom: 12h às 22h' }
+    ];
+
+    const container = document.getElementById('units-list');
+    if (container) {
+      container.innerHTML = units.map(unit => `
+        <div class="unit-card">
+          <h3>🏪 ${unit.name}</h3>
+          <p class="unit-address">📍 ${unit.address}</p>
+          <p class="unit-hours">🕒 ${unit.hours}</p>
+          <button class="btn-select" data-id="${unit.id}">Selecionar esta unidade →</button>
+        </div>
+      `).join('');
+
+      // Eventos dos botões
+      document.querySelectorAll('.btn-select').forEach(btn => {
+        btn.addEventListener('click', () => {
+          localStorage.setItem('selectedUnit', btn.dataset.id);
+          window.location.href = 'cardapio.html';
+        });
+      });
+    }
+  </script>
+</body>
+</html>

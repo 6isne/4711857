@@ -1,0 +1,29 @@
+/* Tablet */
+@media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 2rem; }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+    .container { padding: 0 1rem; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .panel { padding: 1.25rem; }
+    .data-table, .data-table thead, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+    }
+    .data-table thead { display: none; }
+    .data-table td {
+        position: relative;
+        padding-left: 50%;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .data-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1rem;
+        width: 45%;
+        font-weight: bold;
+        color: #2c4c44;
+    }
+}

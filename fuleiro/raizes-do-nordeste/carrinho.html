@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raízes do Nordeste | Meu Carrinho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .cart-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .page-title {
+      text-align: center;
+      color: #2c4c44;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    .cart-items {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      min-height: 300px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .cart-item-info {
+      flex: 2;
+      min-width: 150px;
+    }
+    .cart-item-name {
+      font-weight: bold;
+      color: #2c4c44;
+    }
+    .cart-item-price {
+      color: #666;
+      font-size: 0.85rem;
+    }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cart-qty button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .cart-qty button:hover {
+      background: #2c4c44;
+      color: white;
+    }
+    .cart-item-total {
+      font-weight: bold;
+      min-width: 80px;
+      text-align: right;
+    }
+    .remove-item {
+      background: none;
+      border: none;
+      color: #e76f51;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0 8px;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 3rem;
+    }
+    .empty-cart a {
+      background: #2c4c44;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+    .cart-summary {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    .summary-total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-top: 2px solid #2c4c44;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-bottom: none;
+    }
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+    .btn-primary {
+      background: #2c4c44;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: #1e3a35;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #2c4c44;
+      color: #2c4c44;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid #e76f51;
+      color: #e76f51;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+    .debug-panel {
+      background: #f5f5f5;
+      padding: 1rem;
+      margin-top: 2rem;
+      border-radius: 0.5rem;
+      font-family: monospace;
+      font-size: 12px;
+      display: none;
+    }
+    .debug-panel pre {
+      background: #eee;
+      padding: 0.5rem;
+      border-radius: 0.3rem;
+      overflow-x: auto;
+    }
+    .toggle-debug {
+      background: #ccc;
+      border: none;
+      padding: 0.3rem 1rem;
+      border-radius: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-size: 12px;
+    }
+    @media (max-width: 768px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header data-app-header></header>
+
+  <main>
+    <div class="cart-container">
+      <h1 class="page-title">🛒 Meu Carrinho</h1>
+
+      <div class="cart-layout">
+        <!-- Coluna esquerda - Itens -->
+        <div class="cart-items">
+          <div id="cart-items-list">
+            <div style="text-align: center; padding: 2rem;">Carregando...</div>
+          </div>
+          <div id="empty-cart" class="empty-cart" style="display: none;">
+            <p>🛍️ Seu carrinho está vazio</p>
+            <p>Que tal explorar nosso cardápio?</p>
+            <a href="cardapio.html">Ver cardápio</a>
+          </div>
+          <div class="action-buttons">
+            <a href="cardapio.html" class="btn-secondary">← Continuar comprando</a>
+            <button id="clear-cart" class="btn-danger">Esvaziar carrinho</button>
+          </div>
+        </div>
+
+        <!-- Coluna direita - Resumo -->
+        <div class="cart-summary">
+          <h3>📋 Resumo do pedido</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-row">
+            <span>Taxa de entrega</span>
+            <span>R$ 5,90</span>
+          </div>
+          <div class="summary-row summary-total">
+            <strong>Total</strong>
+            <strong id="total">R$ 0,00</strong>
+          </div>
+          <button id="checkout-btn" class="btn-primary">
+            ✅ Finalizar pedido
+          </button>
+          <div style="background: #f0f9f4; padding: 0.75rem; border-radius: 0.5rem; margin-top: 1rem; font-size: 0.75rem; text-align: center;">
+            🔒 Pagamento simulado via gateway externo<br>Seus dados estão protegidos (LGPD)
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel de debug -->
+      <button id="toggle-debug" class="toggle-debug">🐛 Mostrar Debug</button>
+      <div id="debug-panel" class="debug-panel">
+        <strong>🔧 Debug - Conteúdo do localStorage:</strong>
+        <pre id="debug-content">Clique em "Mostrar Debug" para ver os dados</pre>
+        <button id="add-test-item" style="padding: 0.3rem 1rem; border-radius: 0.5rem; border: 1px solid #ccc; cursor: pointer;">➕ Adicionar item de teste</button>
+        <button id="clear-storage" style="padding: 0.3rem 1rem; border-radius: 0.5rem; border: 1px solid #e76f51; cursor: pointer; margin-left: 0.5rem;">🗑️ Limpar carrinho</button>
+      </div>
+    </div>
+  </main>
+
+  <footer data-app-footer></footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Função para mostrar debug
+    function showDebug() {
+      const cart = localStorage.getItem('cart');
+      const debugContent = document.getElementById('debug-content');
+      if (debugContent) {
+        debugContent.textContent = `cart: ${cart || '(vazio)'}\n\nProdutos no carrinho: ${cart ? JSON.parse(cart).length : 0}\n\nlocalStorage completo:\n${JSON.stringify(localStorage, null, 2)}`;
+      }
+    }
+
+    // Função principal para renderizar o carrinho
+    function renderCart() {
+      // Pega o carrinho do localStorage
+      const cartJson = localStorage.getItem('cart');
+      let cart = [];
+
+      if (cartJson) {
+        try {
+          cart = JSON.parse(cartJson);
+          console.log('Itens no carrinho:', cart);
+        } catch(e) {
+          console.error('Erro ao ler carrinho:', e);
+          cart = [];
+        }
+      }
+
+      const container = document.getElementById('cart-items-list');
+      const emptyDiv = document.getElementById('empty-cart');
+      const subtotalSpan = document.getElementById('subtotal');
+      const totalSpan = document.getElementById('total');
+
+      if (!cart || cart.length === 0) {
+        if (emptyDiv) emptyDiv.style.display = 'block';
+        if (container) container.innerHTML = '';
+        if (subtotalSpan) subtotalSpan.innerText = 'R$ 0,00';
+        if (totalSpan) totalSpan.innerText = 'R$ 5,90';
+        showDebug();
+        return;
+      }
+
+      if (emptyDiv) emptyDiv.style.display = 'none';
+
+      let subtotal = 0;
+
+      container.innerHTML = cart.map((item, index) => {
+        const qty = item.quantity || 1;
+        const itemTotal = item.price * qty;
+        subtotal += itemTotal;
+        return `
+          <div class="cart-item" data-index="${index}">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">R$ ${item.price.toFixed(2)}</div>
+            </div>
+            <div class="cart-qty">
+              <button class="qty-dec" data-index="${index}">−</button>
+              <span>${qty}</span>
+              <button class="qty-inc" data-index="${index}">+</button>
+            </div>
+            <div class="cart-item-total">
+              R$ ${itemTotal.toFixed(2)}
+            </div>
+            <button class="remove-item" data-index="${index}">🗑️</button>
+          </div>
+        `;
+      }).join('');
+
+      const total = subtotal + 5.90;
+      subtotalSpan.innerText = `R$ ${subtotal.toFixed(2)}`;
+      totalSpan.innerText = `R$ ${total.toFixed(2)}`;
+
+      // Adicionar eventos
+      attachCartEvents();
+      showDebug();
+    }
+
+    function attachCartEvents() {
+      // Aumentar quantidade
+      document.querySelectorAll('.qty-inc').forEach(btn => {
+        btn.onclick = () => {
+          const index = parseInt(btn.dataset.index);
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          if (cart[index]) {
+            cart[index].quantity = (cart[index].quantity || 1) + 1;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            if (window.updateCartBadge) window.updateCartBadge();
+          }
+        };
+      });
+
+      // Diminuir quantidade
+      document.querySelectorAll('.qty-dec').forEach(btn => {
+        btn.onclick = () => {
+          const index = parseInt(btn.dataset.index);
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          if (cart[index]) {
+            const newQty = (cart[index].quantity || 1) - 1;
+            if (newQty <= 0) {
+              cart.splice(index, 1);
+            } else {
+              cart[index].quantity = newQty;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            if (window.updateCartBadge) window.updateCartBadge();
+          }
+        };
+      });
+
+      // Remover item
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.onclick = () => {
+          const index = parseInt(btn.dataset.index);
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+          if (window.updateCartBadge) window.updateCartBadge();
+        };
+      });
+    }
+
+    // Limpar carrinho
+    document.getElementById('clear-cart')?.addEventListener('click', () => {
+      if (confirm('Tem certeza que deseja esvaziar o carrinho?')) {
+        localStorage.removeItem('cart');
+        renderCart();
+        if (window.updateCartBadge) window.updateCartBadge();
+      }
+    });
+
+    // Finalizar compra
+    document.getElementById('checkout-btn')?.addEventListener('click', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert('❌ Seu carrinho está vazio! Adicione itens no cardápio.');
+        return;
+      }
+      window.location.href = 'pagamento.html';
+    });
+
+    // Botão de item de teste
+    document.getElementById('add-test-item')?.addEventListener('click', () => {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({
+        id: 'test_' + Date.now(),
+        name: '🍕 Item de Teste',
+        price: 19.90,
+        quantity: 1
+      });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+      if (window.updateCartBadge) window.updateCartBadge();
+      alert('Item de teste adicionado!');
+    });
+
+    // Limpar localStorage
+    document.getElementById('clear-storage')?.addEventListener('click', () => {
+      if (confirm('⚠️ ISSO VAI LIMPAR O CARRINHO! Continuar?')) {
+        localStorage.removeItem('cart');
+        renderCart();
+        if (window.updateCartBadge) window.updateCartBadge();
+        alert('Carrinho limpo!');
+      }
+    });
+
+    // Toggle debug
+    document.getElementById('toggle-debug')?.addEventListener('click', () => {
+      const panel = document.getElementById('debug-panel');
+      if (panel.style.display === 'none' || panel.style.display === '') {
+        panel.style.display = 'block';
+        document.getElementById('toggle-debug').textContent = '🔒 Esconder Debug';
+        showDebug();
+      } else {
+        panel.style.display = 'none';
+        document.getElementById('toggle-debug').textContent = '🐛 Mostrar Debug';
+      }
+    });
+
+    // Inicializar
+    renderCart();
+  </script>
+</body>
+</html>

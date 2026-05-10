@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raízes do Nordeste | Cardápio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+    .product-card h3 { color: #2c4c44; margin-bottom: 0.5rem; }
+    .product-desc { color: #666; font-size: 0.85rem; margin: 0.5rem 0; }
+    .product-price { font-size: 1.3rem; font-weight: bold; color: #e76f51; margin: 0.8rem 0; }
+    .product-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .qty-input { width: 65px; padding: 0.5rem; border-radius: 0.5rem; border: 1px solid #ddd; text-align: center; }
+    .btn-add { background: #2c4c44; color: white; border: none; padding: 0.5rem 1rem; border-radius: 2rem; cursor: pointer; flex: 1; }
+    .btn-add:hover { background: #1e3a35; }
+    .page-title { text-align: center; color: #2c4c44; margin: 2rem 0 0; font-size: 2rem; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #2c4c44; color: white; padding: 12px 24px; border-radius: 50px; z-index: 1000; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <header data-app-header></header>
+  <main>
+    <h1 class="page-title">🍽️ Nosso Cardápio</h1>
+    <div id="products-grid" class="products-grid"></div>
+  </main>
+  <footer data-app-footer></footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const products = [
+      { id: 'p1', name: 'Baião de Dois', price: 28.90, description: 'Arroz, feijão verde, queijo coalho e temperos nordestinos.' },
+      { id: 'p2', name: 'Carne de Sol com Macaxeira', price: 45.90, description: 'Carne de sol acebolada com macaxeira cozida.' },
+      { id: 'p3', name: 'Moqueca de Peixe', price: 52.90, description: 'Peixe fresco, leite de coco, azeite de dendê.' },
+      { id: 'p4', name: 'Pastel de Carne do Sol', price: 12.90, description: 'Pastel crocante recheado com carne de sol e catupiry.' },
+      { id: 'p5', name: 'Suco de Caju', price: 7.90, description: 'Suco natural de caju.' },
+      { id: 'p6', name: 'Refrigerante', price: 6.50, description: 'Lata 350ml.' },
+      { id: 'p7', name: 'Pudim de Leite', price: 9.90, description: 'Pudim caseiro com calda de caramelo.' },
+      { id: 'p8', name: 'Cartola', price: 14.90, description: 'Manga, queijo coalho e canela.' }
+    ];
+
+    const container = document.getElementById('products-grid');
+    container.innerHTML = products.map(p => `
+      <div class="product-card">
+        <h3>${p.name}</h3>
+        <div class="product-desc">${p.description}</div>
+        <div class="product-price">R$ ${p.price.toFixed(2)}</div>
+        <div class="product-actions">
+          <input type="number" class="qty-input" id="qty-${p.id}" value="1" min="1" max="10">
+          <button class="btn-add" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">🛒 Adicionar</button>
+        </div>
+      </div>
+    `).join('');
+
+    function addToCart(id, name, price, quantity) {
+      let cart = localStorage.getItem('cart');
+      if (!cart) cart = [];
+      else cart = JSON.parse(cart);
+
+      const existingIndex = cart.findIndex(item => item.id === id);
+      if (existingIndex !== -1) cart[existingIndex].quantity = (cart[existingIndex].quantity || 1) + quantity;
+      else cart.push({ id, name, price, quantity });
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `✅ ${quantity}x ${name} adicionado!`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2000);
+
+      if (window.updateCartBadge) window.updateCartBadge();
+    }
+
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+        const qty = parseInt(document.getElementById(`qty-${id}`).value) || 1;
+        addToCart(id, name, price, qty);
+      });
+    });
+  </script>
+</body>
+</html>

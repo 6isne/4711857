@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Raízes do Nordeste | Sabores que aquecem a alma</title>
+  <meta name="description" content="Peça delivery, retire ou consuma no local. Cardápio regional, fidelidade e LGPD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Estilos específicos da home */
+    .hero {
+      background: linear-gradient(135deg, #2c4c44 0%, #1e3a35 100%);
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: 0 0 3rem 3rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; opacity: 0.9; }
+    .btn-hero { background: #f4a261; color: #1e2a2a; padding: 0.8rem 2rem; border-radius: 3rem; font-weight: bold; text-decoration: none; display: inline-block; margin-top: 1.5rem; transition: 0.2s; }
+    .btn-hero:hover { background: #e76f51; transform: scale(1.02); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+    .panel { background: rgba(255,255,255,0.95); backdrop-filter: blur(2px); border-radius: 1.5rem; padding: 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); transition: 0.2s; }
+    .panel:hover { transform: translateY(-5px); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { font-weight: 600; display: block; margin-bottom: 0.3rem; color: #2c4c44; }
+    .form-group input, .form-group select { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 1rem; font-size: 1rem; }
+    .checkbox { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+    .btn-primary { background: #2c4c44; color: white; border: none; padding: 0.8rem; border-radius: 2rem; width: 100%; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    .btn-primary:hover { background: #1e3a35; transform: scale(1.01); }
+    .btn-secondary { background: transparent; border: 2px solid #2c4c44; color: #2c4c44; padding: 0.8rem; border-radius: 2rem; width: 100%; font-weight: bold; cursor: pointer; margin-top: 0.5rem; }
+    .notice { background: #e9f5f0; padding: 1rem; border-radius: 1rem; margin-top: 1rem; font-size: 0.85rem; text-align: center; }
+    @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } }
+  </style>
+</head>
+<body>
+  <header data-app-header></header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>🌱 Raízes do Nordeste</h1>
+      <p>Sabores autênticos, atendimento humano e tecnologia para você</p>
+      <a href="#register" class="btn-hero">Comece agora →</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- CADASTRO -->
+      <div class="panel" id="register">
+        <h2>📝 Criar conta</h2>
+        <form id="welcome-register-form">
+          <div class="form-group"><label>Nome completo</label><input type="text" name="name" required></div>
+          <div class="form-group"><label>E-mail</label><input type="email" name="email" required></div>
+          <div class="form-group"><label>Telefone</label><input type="tel" name="phone"></div>
+          <div class="form-group"><label>Senha</label><input type="password" name="password" minlength="6" required></div>
+          <div class="form-group"><label>Canal preferido</label><select name="preferredChannel"><option value="web">Web</option><option value="app">App</option><option value="totem">Totem</option></select></div>
+          <div class="checkbox"><input type="checkbox" name="consent" required> <span>✅ Concordo com a <a href="#" style="color:#2c4c44;">Política de Privacidade</a> (LGPD)</span></div>
+          <div class="checkbox"><input type="checkbox" name="marketing"> <span>📧 Receber ofertas e novidades</span></div>
+          <button class="btn-primary" type="submit">Criar conta e começar</button>
+        </form>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="panel">
+        <h2>🔐 Acessar conta</h2>
+        <form id="login-form" data-login-form>
+          <div class="form-group"><label>E-mail</label><input type="email" name="email" required></div>
+          <div class="form-group"><label>Senha</label><input type="password" name="password" required></div>
+          <button class="btn-primary" type="submit">Entrar</button>
+          <button type="button" id="guest-access" class="btn-secondary">👥 Continuar como visitante</button>
+        </form>
+        <div class="notice">
+          <strong>🔑 Contas demo:</strong><br>
+          Cliente: danilo@demo.com / 123456<br>
+          Admin: admin@demo.com / admin123
+        </div>
+      </div>
+    </div>
+
+    <!-- Selo LGPD e confiança -->
+    <div style="text-align: center; margin: 3rem 0;">
+      <div class="chip-row" style="justify-content: center;">
+        <span class="tag">🛡️ LGPD aplicada</span>
+        <span class="tag">💳 Pagamento seguro (simulado)</span>
+        <span class="tag">⭐ Programa de pontos</span>
+        <span class="tag">📱 Web • App • Totem</span>
+      </div>
+    </div>
+  </main>
+
+  <footer data-app-footer></footer>
+
+  <script src="js/mock.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Inicializa usuários padrão se não existirem
+    if (!localStorage.getItem('users')) {
+      const defaultUsers = [
+        { id: '1', name: 'Danilo Silva', email: 'danilo@demo.com', password: '123456', phone: '(11) 99999-9999', points: 120, consentMarketing: true, role: 'user', createdAt: new Date().toISOString() },
+        { id: 'admin', name: 'Administrador', email: 'admin@demo.com', password: 'admin123', phone: '', points: 0, role: 'admin', createdAt: new Date().toISOString() }
+      ];
+      localStorage.setItem('users', JSON.stringify(defaultUsers));
+    }
+    if (!localStorage.getItem('campaigns')) {
+      localStorage.setItem('campaigns', JSON.stringify([
+        { id: 'c1', name: '🎉 Combo Baião + Suco', description: '10% off no combo', active: true },
+        { id: 'c2', name: '🚚 Frete grátis', description: 'Acima de R$ 35,00', active: true }
+      ]));
+    }
+    if (!localStorage.getItem('orders')) localStorage.setItem('orders', JSON.stringify([]));
+  </script>
+</body>
+</html>
